@@ -15,7 +15,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Town save: `work/states/ch9-disc2.mcd` (user's Ch9 card, Disc 2). Cold route to the town hub: `emu.py build/bm00-en-disc2.cue --sav work/states/ch9-disc2.mcd --route-str "1500 -;8 start;1500 -;6 start;120 -;6 circle;300 -;6 circle;300 -;6 circle;120 -;6 circle;3300 -" --state-out X.sav`; from the hub (cursor on TALK) left x4 + circle = STATUS, left + circle = SHOP. Circle confirms; a savestate taken during the load hangs on black, and play.py drops `--sav` after its first step (load screen sees no save).
 - Release:  `python -X utf8 release.py` -> dist/ xdelta per disc (re-applied and SHA-checked) + zip with PATCHING.txt. VERSION in release.py. Never publish without the user.
 - Translate: `python -X utf8 tl.py show|apply|check NNN [FILE]` (answer files in work/tl/)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 $SKILL/scripts/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original discs: `rom/Black-Matrix 00 (Japan) (Disc 1|2).bin` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Tools (gitignored, third-party): tools/pcsx-redux, tools/mkpsxiso-2.30-win64, armips, jpsxdec (Java 8); ffmpeg + xdelta3 on PATH. Savestates: `work/states/` (DuckStation; zstd, RAM at +0x1a62, VRAM at +0x201ddb of the unpacked state).
